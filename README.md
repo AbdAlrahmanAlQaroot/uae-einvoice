@@ -32,7 +32,7 @@ The code in this repository is Apache-2.0.
 
 ## Mandate dates
 
-From the Ministry of Finance Electronic Invoicing Guidelines V1.0 (23 February 2026), section 8: persons with revenue of AED 50,000,000 or more appoint an ASP by 31 July 2026 and implement e-invoicing by 1 January 2027; persons below that threshold appoint an ASP by 31 March 2027 and go live on 1 July 2027; government entities appoint an ASP by 31 March 2027 and go live on 1 October 2027. The pilot starts on 1 July 2026. Source: https://mof.gov.ae/wp-content/uploads/2026/02/UAE-Electronic-Invoicing-Guidelines_V-1.0-23Feb2026.pdf. A later guideline version exists and was not checked; confirm dates with the MoF and your ASP.
+From the Ministry of Finance UAE Electronic Invoicing Guidelines, version V 2.1 dated 25 November 2026, section 8 (the current file at the MoF page, https://mof.gov.ae/en/about-us/initiatives/einvoicing/): the pilot starts on 1 July 2026 and voluntary e-invoicing is open to everyone from 1 July 2026. Persons with revenue of AED 50,000,000 or more appoint an ASP by 30 October 2026 and implement e-invoicing by 1 January 2027; persons below that threshold appoint an ASP by 31 March 2027 and go live on 1 July 2027; government entities appoint an ASP by 31 March 2027 and go live on 1 October 2027. Source: https://mof.gov.ae/wp-content/uploads/2026/06/UAE-Electronic-Invoicing-Guidelines_V-1.1-01June2026.pdf (the file name still says V-1.1, the document inside is V 2.1). The MoF may publish later versions; confirm dates with the MoF and your ASP.
 
 ## Library
 
@@ -61,11 +61,12 @@ uae-einvoice-cli/build/install/uae-einvoice/bin/uae-einvoice sample credit-note 
 uae-einvoice-cli/build/install/uae-einvoice/bin/uae-einvoice fetch
 ```
 
-Options: `--resources <zip|dir>`, `--sha256 <hex>`, `--cache <dir>`, `--json`. Exit code 0 valid, 1 findings, 2 usage or runtime error. Requires JDK 21.
+Options: `--resources <zip|dir>`, `--sha256 <hex>` (verifies a `--resources` zip, or the downloaded zip when no `--resources` is given; a mismatch exits 2 and nothing is extracted), `--cache <dir>`, `--json`. Exit code 0 valid, 1 findings, 2 usage or runtime error. Requires JDK 21.
 
 ## Validation notes
 
 - Validation is as strong as the official Schematron. Where a rule is masked or missing there, this library does not add to it.
+- Rule `ibr-128-ae` (country subdivision must be AUH, DXB, SHJ, UAQ, FUJ, AJM or RAK) never fires for the Seller and Buyer postal addresses, so a value such as `XXX` there is accepted. Cause, in the official Schematron `PINT-jurisdiction-aligned-rules.sch`: the rule has context `cac:PostalAddress`, but the same pattern first declares more specific rules for `cac:AccountingCustomerParty/cac:Party/cac:PostalAddress` (ibr-144-ae) and `cac:AccountingSupplierParty/cac:Party/cac:PostalAddress` (ibr-143-ae). Schematron evaluates only the first matching rule per node in a pattern; in the compiled XSLT the specific templates have higher priority and only apply templates to child elements. The generic rule therefore only reaches other postal addresses. This validator runs the official rules unmodified, so the behaviour is kept.
 - At least one official example (`Volume-discount-credit-note.xml`) fails UBL XSD validation because of element order; the Schematron accepts it.
 - The sample data in `Samples` is synthetic.
 

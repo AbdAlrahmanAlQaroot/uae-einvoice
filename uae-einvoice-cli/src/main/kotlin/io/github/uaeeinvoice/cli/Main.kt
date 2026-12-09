@@ -23,7 +23,7 @@ Usage:
 
 Options:
   --resources <zip|dir>   use a user-supplied PINT-AE resources zip or extracted directory
-  --sha256 <hex>          require this SHA-256 for a --resources zip
+  --sha256 <hex>          require this SHA-256 for the resources zip (user-supplied or downloaded)
   --cache <dir>           cache directory (default ~/.cache/uae-einvoice or UAE_EINVOICE_CACHE)
   --json                  machine-readable output
 
@@ -70,6 +70,7 @@ private fun resolveResources(o: Options): PintAeResources {
     val path = o.resources ?: envPath
     if (path != null) return PintAeResources.fromPath(Paths.get(path), o.sha256)
     val cache = o.cache?.let { Paths.get(it) } ?: PintAeResources.defaultCacheDirectory()
+    if (o.sha256 != null) return PintAeResources.download(cache, expectedSha256 = o.sha256)
     return PintAeResources.download(cache)
 }
 
