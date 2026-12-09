@@ -2,7 +2,7 @@
 
 Kotlin/JVM library and CLI for UAE e-invoicing documents in the Peppol PINT-AE format (UBL 2.1 Invoice and CreditNote).
 
-Unofficial and pre-release (`0.1.0`, not published). This is not an Accredited Service Provider (ASP), it does not submit anything to the Federal Tax Authority (FTA) or to any Peppol access point, and a document that passes here is not a guarantee of acceptance. Use it to build and check documents before they go to your ASP.
+Status: early and unreleased (`0.1.0`, not published). Unofficial. This is not an Accredited Service Provider (ASP), it does not submit anything to the Federal Tax Authority (FTA) or to any Peppol access point, and a document that passes here is not a guarantee of acceptance. Use it to build and check documents before they go to your ASP.
 
 ## What it does
 
@@ -32,7 +32,19 @@ The code in this repository is Apache-2.0.
 
 ## Mandate dates
 
-From the Ministry of Finance UAE Electronic Invoicing Guidelines, version V 2.1 dated 25 November 2026, section 8 (the current file at the MoF page, https://mof.gov.ae/en/about-us/initiatives/einvoicing/): the pilot starts on 1 July 2026 and voluntary e-invoicing is open to everyone from 1 July 2026. Persons with revenue of AED 50,000,000 or more appoint an ASP by 30 October 2026 and implement e-invoicing by 1 January 2027; persons below that threshold appoint an ASP by 31 March 2027 and go live on 1 July 2027; government entities appoint an ASP by 31 March 2027 and go live on 1 October 2027. Source: https://mof.gov.ae/wp-content/uploads/2026/06/UAE-Electronic-Invoicing-Guidelines_V-1.1-01June2026.pdf (the file name still says V-1.1, the document inside is V 2.1). The MoF may publish later versions; confirm dates with the MoF and your ASP.
+From the Ministry of Finance UAE Electronic Invoicing Guidelines, version V 2.1 dated 25 November 2026, section 8 (the current file at the MoF page, https://mof.gov.ae/en/about-us/initiatives/einvoicing/): the pilot starts on 1 July 2026 and voluntary e-invoicing is open to everyone from 1 July 2026. Persons with revenue of AED 50,000,000 or more appoint an ASP by 30 October 2026 and implement e-invoicing by 1 January 2027; persons below that threshold appoint an ASP by 31 March 2027 and go live on 1 July 2027; government entities appoint an ASP by 31 March 2027 and go live on 1 October 2027. Source: https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf (version V 2.1, 25 November 2026, checked on 10 December 2026). The MoF may publish later versions; confirm dates with the MoF and your ASP.
+
+## Install
+
+Not on Maven Central yet. Build from source:
+
+```
+git clone https://github.com/AbdAlrahmanAlQaroot/uae-einvoice.git
+cd uae-einvoice
+./gradlew build
+```
+
+To use the library from another Gradle project before a release, run `./gradlew publishToMavenLocal` and add `mavenLocal()` to your repositories. Coordinates: `io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0`.
 
 ## Library
 
@@ -77,3 +89,7 @@ Options: `--resources <zip|dir>`, `--sha256 <hex>` (verifies a `--resources` zip
 ```
 
 Gradle 8.14.3 wrapper, Kotlin 2.2.21, JDK 21 toolchain.
+
+## Licence
+
+Apache-2.0, see `LICENSE`. The official PINT-AE artefacts are not covered by this licence and are not part of this repository.
