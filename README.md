@@ -2,7 +2,7 @@
 
 Kotlin/JVM library and CLI for UAE e-invoicing documents in the Peppol PINT-AE format (UBL 2.1 Invoice and CreditNote).
 
-Status: early and unreleased (`0.1.0`, not published). Unofficial. This is not an Accredited Service Provider (ASP), it does not submit anything to the Federal Tax Authority (FTA) or to any Peppol access point, and a document that passes here is not a guarantee of acceptance. Use it to build and check documents before they go to your ASP.
+Status: early (`0.1.0`), the API may change. Unofficial. This is not an Accredited Service Provider (ASP), it does not submit anything to the Federal Tax Authority (FTA) or to any Peppol access point, and a document that passes here is not a guarantee of acceptance. Use it to build and check documents before they go to your ASP.
 
 ## What it does
 
@@ -36,15 +36,33 @@ From the Ministry of Finance UAE Electronic Invoicing Guidelines, version V 2.1 
 
 ## Install
 
-Not on Maven Central yet. Build from source:
+Available on Maven Central as `io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0`.
+
+Gradle (Kotlin DSL):
+
+```kotlin
+dependencies {
+    implementation("io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0")
+}
+```
+
+Maven:
+
+```xml
+<dependency>
+  <groupId>io.github.abdalrahmanalqaroot</groupId>
+  <artifactId>uae-einvoice</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
+Or build from source:
 
 ```
 git clone https://github.com/AbdAlrahmanAlQaroot/uae-einvoice.git
 cd uae-einvoice
 ./gradlew build
 ```
-
-To use the library from another Gradle project before a release, run `./gradlew publishToMavenLocal` and add `mavenLocal()` to your repositories. Coordinates: `io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0`.
 
 ## Library
 
