@@ -4,10 +4,7 @@
 
 Kotlin/JVM library and CLI to build and validate UAE e-invoices in the Peppol PINT-AE format (UBL 2.1 Invoice and CreditNote), using the official PINT-AE Schematron. For teams preparing documents for their Accredited Service Provider (ASP). Unofficial: it does not submit anything to the FTA or Peppol, and a pass here does not guarantee acceptance.
 
-    implementation("io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0")
-
 CLI: build with `./gradlew :uae-einvoice-cli:installDist`, then `uae-einvoice validate invoice.xml`. Requires JDK 21. Status: early (0.1.0), the API may change.
-
 
 ## What it does
 
