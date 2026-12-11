@@ -1,8 +1,13 @@
 # uae-einvoice
 
-Kotlin/JVM library and CLI for UAE e-invoicing documents in the Peppol PINT-AE format (UBL 2.1 Invoice and CreditNote).
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.abdalrahmanalqaroot/uae-einvoice)](https://central.sonatype.com/artifact/io.github.abdalrahmanalqaroot/uae-einvoice)
 
-Status: early (`0.1.0`), the API may change. Unofficial. This is not an Accredited Service Provider (ASP), it does not submit anything to the Federal Tax Authority (FTA) or to any Peppol access point, and a document that passes here is not a guarantee of acceptance. Use it to build and check documents before they go to your ASP.
+Kotlin/JVM library and CLI to build and validate UAE e-invoices in the Peppol PINT-AE format (UBL 2.1 Invoice and CreditNote), using the official PINT-AE Schematron. For teams preparing documents for their Accredited Service Provider (ASP). Unofficial: it does not submit anything to the FTA or Peppol, and a pass here does not guarantee acceptance.
+
+    implementation("io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0")
+
+CLI: build with `./gradlew :uae-einvoice-cli:installDist`, then `uae-einvoice validate invoice.xml`. Requires JDK 21. Status: early (0.1.0), the API may change.
+
 
 ## What it does
 
