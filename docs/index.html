@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAE e-invoice library for Kotlin/JVM: build and validate PINT-AE (Peppol) XML</title>
+<meta name="description" content="Unofficial Kotlin/JVM library and CLI to build and validate UAE e-invoices in Peppol PINT-AE (UBL 2.1) with the official Schematron.">
+<link rel="canonical" href="https://abdalrahmanalqaroot.github.io/uae-einvoice/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UAE e-invoice library for Kotlin/JVM: build and validate PINT-AE (Peppol) XML">
+<meta property="og:description" content="Unofficial Kotlin/JVM library and CLI to build and validate UAE e-invoices in Peppol PINT-AE (UBL 2.1) with the official Schematron.">
+<meta property="og:url" content="https://abdalrahmanalqaroot.github.io/uae-einvoice/">
+<meta property="og:site_name" content="uae-einvoice">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "uae-einvoice",
+  "description": "Unofficial Kotlin/JVM library and CLI to build and validate UAE e-invoices in Peppol PINT-AE (UBL 2.1) with the official Schematron.",
+  "codeRepository": "https://github.com/AbdAlrahmanAlQaroot/uae-einvoice",
+  "programmingLanguage": "Kotlin",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+  "author": {
+    "@type": "Person",
+    "name": "Abd Alrahman Qaroot"
+  },
+  "url": "https://abdalrahmanalqaroot.github.io/uae-einvoice/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I generate a UAE e-invoice (PINT-AE XML) in Kotlin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Build a PintAeDocument (or start from Samples.standardInvoice()) and call UblWriter.write(doc) to get UBL 2.1 XML with the profile urn:peppol:pint:billing-1@ae-1. See the Library section of the README."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I validate a PINT-AE invoice against the official Schematron on the JVM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Create PintAeValidator(PintAeResources.download()) and call validate(xml), or run uae-einvoice validate invoice.xml from the CLI. It runs the UBL 2.1 XSD and then the official PINT-AE Schematron with Saxon-HE, and each finding has a rule id, severity, location and message."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a Kotlin or Java library for UAE e-invoicing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, this one: a Kotlin/JVM library and CLI on Maven Central as io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0, requiring JDK 21. It is early (0.1.0) and the API may change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it submit invoices to the FTA or Peppol, or replace an ASP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is unofficial, does not submit anything to the FTA or Peppol, and has no ASP functionality, so a pass here does not guarantee acceptance. It is meant for teams preparing documents for their Accredited Service Provider."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it support credit notes, self-billing and other PINT-AE document types?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It supports Invoice and CreditNote, with credit note reason codes. Self-billing documents (urn:peppol:pint:selfbilling-1@ae-1) are not covered, nor is Tax Data Document submission, signing, Peppol AS4 transport or PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the PINT-AE Schematron files come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are published by OpenPeppol and are not bundled in this repository or the jar. The library downloads resources.zip on first use into ~/.cache/uae-einvoice and checks it against a pinned SHA-256, or you can point it at your own copy with PintAeResources.fromPath."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--muted:#555;--code:#f3f4f6;--link:#0b57d0;--line:#e2e4e8}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#a0a4ab;--code:#1f2228;--link:#8ab4f8;--line:#2d3036}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;margin:0 0 .5rem}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .2rem}
+p{margin:.4rem 0}
+a{color:var(--link)}
+pre{background:var(--code);padding:1rem;overflow-x:auto;border-radius:6px;font-size:.88rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>uae-einvoice</h1>
+<p class="muted">UAE e-invoice library for Kotlin/JVM: build and validate PINT-AE (Peppol) XML</p>
+<p lang="ar" dir="rtl">الفوترة الإلكترونية الإمارات</p>
+<p>Kotlin/JVM library and CLI to build and validate UAE e-invoices in the Peppol PINT-AE format (UBL 2.1 Invoice and CreditNote), using the official PINT-AE Schematron. For teams preparing documents for their Accredited Service Provider (ASP). Unofficial: it does not submit anything to the FTA or Peppol, and a pass here does not guarantee acceptance. Status: early (0.1.0), the API may change. Requires JDK 21.</p>
+<h2>Install</h2>
+<p>Available on Maven Central as <code>io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0</code>. Gradle (Kotlin DSL):</p>
+<pre><code>dependencies {
+    implementation("io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0")
+}</code></pre>
+<h2>Usage</h2>
+<pre><code>val doc = Samples.standardInvoice().copy(id = "INV-1001")
+val xml = UblWriter.write(doc)
+
+val resources = PintAeResources.download()
+val validator = PintAeValidator(resources)
+val report = validator.validate(xml)
+report.findings.forEach { println("${it.severity} ${it.ruleId} ${it.location}: ${it.message}") }</code></pre>
+<h2>FAQ</h2>
+<h3>How do I generate a UAE e-invoice (PINT-AE XML) in Kotlin?</h3>
+<p>Build a PintAeDocument (or start from Samples.standardInvoice()) and call UblWriter.write(doc) to get UBL 2.1 XML with the profile urn:peppol:pint:billing-1@ae-1. See the Library section of the README.</p>
+<h3>How do I validate a PINT-AE invoice against the official Schematron on the JVM?</h3>
+<p>Create PintAeValidator(PintAeResources.download()) and call validate(xml), or run uae-einvoice validate invoice.xml from the CLI. It runs the UBL 2.1 XSD and then the official PINT-AE Schematron with Saxon-HE, and each finding has a rule id, severity, location and message.</p>
+<h3>Is there a Kotlin or Java library for UAE e-invoicing?</h3>
+<p>Yes, this one: a Kotlin/JVM library and CLI on Maven Central as io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0, requiring JDK 21. It is early (0.1.0) and the API may change.</p>
+<h3>Does it submit invoices to the FTA or Peppol, or replace an ASP?</h3>
+<p>No. It is unofficial, does not submit anything to the FTA or Peppol, and has no ASP functionality, so a pass here does not guarantee acceptance. It is meant for teams preparing documents for their Accredited Service Provider.</p>
+<h3>Does it support credit notes, self-billing and other PINT-AE document types?</h3>
+<p>It supports Invoice and CreditNote, with credit note reason codes. Self-billing documents (urn:peppol:pint:selfbilling-1@ae-1) are not covered, nor is Tax Data Document submission, signing, Peppol AS4 transport or PDF.</p>
+<h3>Where do the PINT-AE Schematron files come from?</h3>
+<p>They are published by OpenPeppol and are not bundled in this repository or the jar. The library downloads resources.zip on first use into ~/.cache/uae-einvoice and checks it against a pinned SHA-256, or you can point it at your own copy with PintAeResources.fromPath.</p>
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/AbdAlrahmanAlQaroot/uae-einvoice">Repository on GitHub</a></li>
+<li><a href="https://abdalrahmanalqaroot.github.io/uae-einvoice/llms.txt">llms.txt</a></li>
+<li><a href="https://github.com/AbdAlrahmanAlQaroot/uae-einvoice">Package page (GitHub)</a></li>
+<li><a href="https://central.sonatype.com/artifact/io.github.abdalrahmanalqaroot/uae-einvoice">Maven Central</a></li>
+</ul>
+<p class="muted">Apache-2.0. The official PINT-AE artefacts are not covered by this licence and are not part of this repository.</p>
+</main>
+</body>
+</html>

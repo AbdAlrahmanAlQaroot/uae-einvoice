@@ -47,7 +47,7 @@ mavenPublishing {
     pom {
         name.set(project.name)
         description.set("Unofficial Kotlin/JVM library for UAE e-invoicing (Peppol PINT-AE): typed invoice and credit note builder, UBL 2.1 XML output, and validation against the official PINT-AE Schematron.")
-        url.set("https://github.com/AbdAlrahmanAlQaroot/uae-einvoice")
+        url.set("https://abdalrahmanalqaroot.github.io/uae-einvoice/")
         inceptionYear.set("2026")
         licenses {
             license {
