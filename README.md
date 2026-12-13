@@ -110,6 +110,26 @@ Options: `--resources <zip|dir>`, `--sha256 <hex>` (verifies a `--resources` zip
 
 Gradle 8.14.3 wrapper, Kotlin 2.2.21, JDK 21 toolchain.
 
+## FAQ
+
+### How do I generate a UAE e-invoice (PINT-AE XML) in Kotlin?
+Build a `PintAeDocument` (or start from `Samples.standardInvoice()`) and call `UblWriter.write(doc)` to get UBL 2.1 XML with the profile `urn:peppol:pint:billing-1@ae-1`. See the Library section.
+
+### How do I validate a PINT-AE invoice against the official Schematron on the JVM?
+Create `PintAeValidator(PintAeResources.download())` and call `validate(xml)`, or run `uae-einvoice validate invoice.xml` from the CLI. It runs the UBL 2.1 XSD and then the official PINT-AE Schematron with Saxon-HE, and each finding has a rule id, severity, location and message.
+
+### Is there a Kotlin or Java library for UAE e-invoicing?
+Yes, this one: a Kotlin/JVM library and CLI on Maven Central as `io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0`, requiring JDK 21. It is early (0.1.0) and the API may change.
+
+### Does it submit invoices to the FTA or Peppol, or replace an ASP?
+No. It is unofficial, does not submit anything to the FTA or Peppol, and has no ASP functionality, so a pass here does not guarantee acceptance. It is meant for teams preparing documents for their Accredited Service Provider.
+
+### Does it support credit notes, self-billing and other PINT-AE document types?
+It supports Invoice and CreditNote, with credit note reason codes. Self-billing documents (`urn:peppol:pint:selfbilling-1@ae-1`) are not covered, nor is Tax Data Document submission, signing, Peppol AS4 transport or PDF.
+
+### Where do the PINT-AE Schematron files come from?
+They are published by OpenPeppol and are not bundled in this repository or the jar. The library downloads `resources.zip` on first use into `~/.cache/uae-einvoice` and checks it against a pinned SHA-256, or you can point it at your own copy with `PintAeResources.fromPath`.
+
 ## Licence
 
 Apache-2.0, see `LICENSE`. The official PINT-AE artefacts are not covered by this licence and are not part of this repository.
