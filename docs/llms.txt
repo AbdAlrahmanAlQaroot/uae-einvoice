@@ -1,0 +1,23 @@
+# uae-einvoice
+
+> Kotlin/JVM library and CLI to build and validate UAE e-invoices in the Peppol PINT-AE format (UBL 2.1 Invoice and CreditNote), using the official PINT-AE Schematron. For teams preparing documents for their Accredited Service Provider (ASP). Requires JDK 21, Apache-2.0 licensed, published on Maven Central as io.github.abdalrahmanalqaroot:uae-einvoice. Unofficial: it does not submit anything to the FTA or Peppol, and a pass here does not guarantee acceptance. Status: early (0.1.0), the API may change.
+
+## Docs
+
+- [README](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/README.md): overview, install, library and CLI usage
+- [What it does](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/README.md#what-it-does): model, XML builder, totals, tax categories, validation, receive, CLI
+- [Not covered](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/README.md#not-covered): self-billing, Tax Data Document submission, transport, signing, PDF
+- [Install](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/README.md#install): Gradle, Maven and build-from-source
+- [Library](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/README.md#library): build, validate and receive a document in Kotlin
+- [CLI](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/README.md#cli): validate, receive, sample and fetch commands
+- [Validation notes](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/README.md#validation-notes): known Schematron behaviour, such as rule ibr-128-ae
+- [FAQ](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/README.md#faq): common questions
+- [Gradle build file](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/build.gradle.kts)
+
+## Optional
+
+- [Official artefacts and licence](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/README.md#official-artefacts-and-licence): how the OpenPeppol PINT-AE resources are downloaded and checksum-verified
+- [Mandate dates](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/README.md#mandate-dates): UAE Ministry of Finance e-invoicing timeline as cited in the README
+- [Licence file](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice/blob/main/LICENSE)
+- [PINT-AE specification (OpenPeppol)](https://docs.peppol.eu/poac/ae/pint-ae/)
+- [Maven Central](https://central.sonatype.com/artifact/io.github.abdalrahmanalqaroot/uae-einvoice)
